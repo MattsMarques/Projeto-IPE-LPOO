@@ -1,5 +1,5 @@
 package E2;
-// Projeto IPE - E1
+// Projeto IPE - E2
 public class Main {
     public static void main(String[] args) {
         System.out.println("== 1. Usuarios ==");
@@ -49,5 +49,9 @@ public class Main {
         for (Resumivel r : resumiveis) {
             System.out.println(r.resumo());
         }
+
+        System.out.println();
+        System.out.println("== 7. Arraylist: Lista de inscrições: ==");
+        monitoria.listaInscricoes();
     }
 }
