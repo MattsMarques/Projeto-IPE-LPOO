@@ -21,12 +21,12 @@ public class Inscricao{
         return this.situacao;
     }
 
-    public boolean classificar(){
+    public boolean classificar() throws VagasEsgotadasException{
         if (this.oportunidade.registrarClassificacao()){
-            this.situacao = "classificado";
-            return true;
+           throw new VagasEsgotadasException("vagas esgotadas");
         }
-        return false;
+        this.situacao = "classificado";
+        return true;
     }
 
     public void desclassificar(){

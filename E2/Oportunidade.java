@@ -55,16 +55,12 @@ public abstract class Oportunidade implements Resumivel{
         }
     }
     
-    public boolean registrarClassificacao(){
-        try{
-            if (this.classificados < this.vagas ){
-                this.classificados++;
-                return true;
+    public boolean registrarClassificacao() throws VagasEsgotadasException{
+            if (this.classificados >= this.vagas ){
+                throw new VagasEsgotadasException("vagas esgotadas");
             }
-            return false;
-        }catch (VagasEsgotadasException e){
-            
-        }
+            this.classificados++;
+            return true;
     }
 
     public abstract int cargaHorariaSemanal();
