@@ -4,8 +4,8 @@ public class Monitoria extends Oportunidade{
 
 
     public Monitoria(String titulo, int vagas, Professor responsavel, String disciplina){
-        super(titulo, vagas, responsavel);
-        this.disciplina = disciplina;
+    super(titulo, vagas, responsavel);
+    this.disciplina = disciplina;
     }
 
     public Monitoria(String titulo, Professor responsavel, String disciplina){

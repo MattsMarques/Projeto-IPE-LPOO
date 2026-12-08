@@ -1,13 +1,10 @@
 package E2;
-import java.util.ArrayList;
-
 public abstract class Oportunidade implements Resumivel{
     private String titulo;
     private int vagas = 1;
     private int classificados = 0;
     private boolean aberta = true;
     private Professor responsavel;
-    private ArrayList<Inscricao> listaInscricoes = new ArrayList<Inscricao>();
 
 
     public Oportunidade(String titulo, int vagas, Professor responsavel) {
@@ -42,25 +39,17 @@ public abstract class Oportunidade implements Resumivel{
 
     public Inscricao inscrever(Estudante estudante){
         if (this.aberta){
-            Inscricao i = new Inscricao(estudante, this);
-            listaInscricoes.add(i);
-            return i;
+            return new Inscricao(estudante, this);
         }
         return null;
     }
-
-    public void listaInscricoes(){
-        for (Inscricao i : listaInscricoes) {
-            System.out.println(i);
-        }
-    }
     
-    public boolean registrarClassificacao() throws VagasEsgotadasException{
-            if (this.classificados >= this.vagas ){
-                throw new VagasEsgotadasException("vagas esgotadas");
-            }
+    public boolean registrarClassificacao(){
+        if (this.classificados < this.vagas ){
             this.classificados++;
             return true;
+        }
+        return false;
     }
 
     public abstract int cargaHorariaSemanal();

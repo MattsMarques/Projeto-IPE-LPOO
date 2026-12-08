@@ -21,20 +21,10 @@ public class Main {
         Monitoria monitoria = new Monitoria("Monitoria de LPOO", 1, pedro, "LPOO");
         Inscricao i1 = monitoria.inscrever(ana);
         Inscricao i2 = monitoria.inscrever(caio);
-
-        try{
-            System.out.println("Classificar Ana: " + i1.classificar());
-            System.out.println(i1);
-        } catch (VagasEsgotadasException e){
-            System.out.println(e.getMessage()); 
-        }
-        try {
-            System.out.println("Classificar Caio: " + i2.classificar());
-            System.out.println(i2);
-        } catch (VagasEsgotadasException e) {
-            System.out.print(e.getMessage());
-        }
-        
+        System.out.println("Classificar Ana: " + i1.classificar());
+        System.out.println("Classificar Caio: " + i2.classificar());
+        System.out.println(i1);
+        System.out.println(i2);
         System.out.println(monitoria);
 
         System.out.println();
@@ -59,10 +49,5 @@ public class Main {
         for (Resumivel r : resumiveis) {
             System.out.println(r.resumo());
         }
-
-        System.out.println();
-        System.out.println("== 7. Arraylist: Lista de inscrições: ==");
-        monitoria.listaInscricoes();
-        monitoria.resumo();
     }
 }
