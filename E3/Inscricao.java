@@ -1,4 +1,3 @@
-package E2;
 public class Inscricao{
     private Estudante estudante;
     private Oportunidade oportunidade;
@@ -22,9 +21,7 @@ public class Inscricao{
     }
 
     public boolean classificar() throws VagasEsgotadasException{
-        if (this.oportunidade.registrarClassificacao()){
-           throw new VagasEsgotadasException("vagas esgotadas");
-        }
+        this.oportunidade.registrarClassificacao();
         this.situacao = "classificado";
         return true;
     }
@@ -41,4 +38,4 @@ public class Inscricao{
             "\n" + "Situação: " + this.situacao+
         "\n" + "}";
     }
-}
+}

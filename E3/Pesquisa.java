@@ -1,5 +1,3 @@
-package E2;
-
 public class Pesquisa extends Oportunidade{
     private int valorBolsa;
 
@@ -18,7 +16,12 @@ public class Pesquisa extends Oportunidade{
     }
 
     @Override
-    public String toString(){
-        return "Pesquisa{" + super.toString() + ", valorBolsa = '" + this.valorBolsa + "'}";
+    public String resumo() {
+        return super.resumo() + " | Valor da bolsa: R$ " + valorBolsa;
     }
-}
+    @Override
+    public String toString() {
+        return "Pesquisa: " + super.toString();
+    }
+
+}

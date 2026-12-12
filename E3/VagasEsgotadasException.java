@@ -1,5 +1,3 @@
-package E2;
-
 public class VagasEsgotadasException 
     extends Exception{
 
@@ -7,4 +5,4 @@ public class VagasEsgotadasException
     public VagasEsgotadasException(String msg){
         super(msg);
     }
-}
+}

@@ -1,4 +1,3 @@
-package E2;
 public class Estudante extends Usuario implements Resumivel{
     private String matricula;
     private String curso;
@@ -28,4 +27,4 @@ public class Estudante extends Usuario implements Resumivel{
             "Curso: " + this.curso+
         "}";
     }
-}
+}

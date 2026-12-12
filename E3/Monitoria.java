@@ -1,4 +1,3 @@
-package E2;
 public class Monitoria extends Oportunidade{
     private String disciplina;
 

@@ -1,4 +1,3 @@
-package E2;
 public class Professor extends Usuario{
     private String siape;
     private String titulacao;
@@ -21,4 +20,4 @@ public class Professor extends Usuario{
         return "Professor{nome='" + getNome() + "', siape='" + siape + "', titulacao='" + titulacao + "'}";
     }
 
-}    
+}    
