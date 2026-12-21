@@ -38,4 +38,4 @@ public class Inscricao{
             "\n" + "Situação: " + this.situacao+
         "\n" + "}";
     }
-}
+}
