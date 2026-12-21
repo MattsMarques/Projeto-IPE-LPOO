@@ -1,9 +1,8 @@
-import java.util.ArrayList;
 
 public class Inscricao{
     private Estudante estudante;
-    //private Oportunidade oportunidade;
-    private ArrayList<Oportunidade> oportunidades = new ArrayList();
+    private Oportunidade oportunidade;
+    //private ArrayList<Oportunidade> oportunidades = new ArrayList();
     private String situacao = "pendente";
 
     public Inscricao(Estudante estudante, Oportunidade oportunidade){
