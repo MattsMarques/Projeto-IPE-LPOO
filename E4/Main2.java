@@ -5,22 +5,28 @@ import java.util.Scanner;
 public class Main2{
     public static void main(String[] args){
         HashMap<String, Usuario> usuarios = new HashMap<>();
-        System.out.println("== 1. Usuarios ==");
+
+        // 1. Usuarios == 
         Professor pedro = new Professor("Pedro Souza", "pedro@ifpe.edu.br", "p1234", "1234567", "Mestre");
+        Professor junior = new Professor("Junior Campos", "junior@ifpe.edu.br", "j1234", "7654321", "Mestre");
 
         Estudante ana = new Estudante("Ana Lima", "ana@ifpe.edu.br", "a111", "2026001", "LC");
         Estudante caio = new Estudante("Caio Melo", "caio@ifpe.edu.br", "c222", "2026002", "LC");
         Estudante bia = new Estudante("Bia Torres", "bia@ifpe.edu.br", "b333", "2026003", "LC");
-        //System.out.println(pedro);
-        //System.out.println(ana);
-        //System.out.println(caio);
-        //System.out.println(bia);
 
+        //inserindo no HashMap
         usuarios.put(pedro.getEmail(), pedro);
+        usuarios.put(junior.getEmail(), junior);
         usuarios.put(ana.getEmail(), ana);
         usuarios.put(caio.getEmail(), caio);
         usuarios.put(bia.getEmail(), bia);
 
+
+        //3. Oportunidades
+        Oportunidade[] oportunidades = {
+            new Monitoria("Monitoria de POO", pedro, "POO"),
+            new Pesquisa("Pesquisa em IA", 2, junior, 700)
+        };
     
         Scanner sc = new Scanner(System.in);
 
@@ -40,16 +46,22 @@ public class Main2{
         if(usuarios.containsKey(email)){
             if(usuarios.get(email).autenticar(email, senha)){
                 System.out.println("\n=======================================");
-                System.out.println("BEM VINDO, " +usuarios.get(email).getNome());
+                System.out.println("BEM VINDO(A), " +usuarios.get(email).getNome());
                 System.out.println("---------- escolha o que deseja ---------");
-                System.out.println("1 - VER OPORTUNIDADES ABERTAS");
+                System.out.println("1 - VER OPORTUNIDADES ABERTA1S");
                 System.out.println("2 - INSCREVER-SE");
                 int opcao = sc.nextInt();
                 System.out.println("=======================================");
 
                 switch (opcao) {
                     case 1:
-                        System.err.println("Oportunidades abertas...");
+                        System.out.println("Oportunidades abertas...");
+                        int cont = 1;
+                         for (Oportunidade o : oportunidades) {
+                            System.out.println("\n"+ cont +". ");
+                            System.out.println(o.resumo());
+                            cont++;
+                        }
                         break;
                     case 2:
                         System.out.print("Escolhe");
@@ -58,12 +70,6 @@ public class Main2{
                         throw new AssertionError();
                 }
             }
-            
-        }
-        else{
-            System.err.println("Usuário não encontrado");
-        }
-
-     
+        } else{System.err.println("Email ou senha incorretos!");}
     }
 }
