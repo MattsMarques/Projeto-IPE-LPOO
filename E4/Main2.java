@@ -32,7 +32,7 @@ public class Main2{
 
         //4. LOGIN
         Scanner sc = new Scanner(System.in);
-
+    
         System.out.println("\n=======================================");
         System.out.println("FAÇA SEU LOGIN");
         System.out.println("---------------------------------------");
@@ -40,12 +40,9 @@ public class Main2{
         String email = sc.nextLine();
         System.out.println("Senha:");
         String senha = sc.nextLine();
-        System.out.println("=======================================");
-
-        //Menu m = new Menu();
-
-        //m.menuLogin();
-        
+        System.out.println("=======================================");        
+        System.out.println("---------- Digite 0 para sair ---------");
+        System.out.println("=======================================");        
 
 
         if(usuarios.containsKey(email)){
@@ -63,5 +60,6 @@ public class Main2{
                 }
             }
         } else{System.err.println("Email ou senha incorretos!");}
+
     }
 }

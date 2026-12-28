@@ -15,7 +15,14 @@ public class Menu{
             System.out.println("| 2 - INSCREVER-SE                      |");
             System.out.println("| 0 - SAIR                              |");
             System.out.println("=========================================");
-            opcao = sc.nextInt();
+            
+            try {    
+                opcao = Integer.parseInt(sc.nextLine()); 
+            } catch (NumberFormatException e) {
+                System.out.println("Digite apenas um número inteiro.");
+                opcao = 1;
+                continue;
+            }
 
             switch (opcao) {
                 case 1:
@@ -26,15 +33,28 @@ public class Menu{
                     break;
                 case 2:
                     System.out.print("Escolha o numero da oportunidade: ");
-                    escolhaOp = sc.nextInt();
+
                     try {
-                        oportunidades.get(escolhaOp-1).inscrever(user);
+                        escolhaOp = Integer.parseInt(sc.nextLine());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Digite apenas um número inteiro.");
+                        break;
+                    }
+
+                    Inscricao i = oportunidades.get(escolhaOp-1).inscrever(user);
+                    try {
+                        i.classificar();
                         System.out.println("Inscrição concluída!\nInscrito em: "+ oportunidades.get(escolhaOp-1).getTitulo());
-                    } catch (Exception e) {
+                    } catch (VagasEsgotadasException e) {
+                        System.out.println("Erro: " + e.getMessage());
                     }
                     break;
+                case 0:
+                    System.out.println("Saindo...");
+                    break;
                 default:
-                    throw new AssertionError();
+                    System.out.println("Opção inexistente. Tente novamente.");
+                    break;
             }
         } while (opcao != 0);
     }
@@ -42,15 +62,22 @@ public class Menu{
     public static void menuProfessor(ArrayList<Oportunidade> oportunidades, Professor user){
         Scanner sc = new Scanner(System.in);
         int opcao = 0;
-        do { 
 
+        do { 
             System.out.println("\n=======================================");
             System.out.println("BEM VINDO(A), " + user.getNome());
             System.out.println("---------- escolha o que deseja ---------");
             System.out.println("1 - VER INSCRIÇÕES");
+            System.out.println("0 - SAIR");
             System.out.println("=======================================");
 
-            opcao = sc.nextInt();
+            try {    
+                opcao = Integer.parseInt(sc.nextLine());  
+            } catch (NumberFormatException e) {
+                System.out.println("Digite apenas um número inteiro.");
+                opcao = 1;
+                continue;
+            }
 
             switch (opcao) {
                 case 1:
@@ -60,8 +87,12 @@ public class Menu{
                         }
                     }
                     break;
+                case 0:
+                    System.out.println("Saindo...");
+                    break;
                 default:
-                    throw new AssertionError();
+                    System.out.println("Opção inexistente. Tente novamente.");
+                    break;
             }
         } while (opcao != 0);
     }
