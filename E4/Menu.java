@@ -1,22 +1,8 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Menu{
-    Scanner sc = new Scanner(System.in);
-
-    public String menuLogin(){
-        System.out.println("\n=======================================");
-        System.out.println("FAÇA SEU LOGIN");
-        System.out.println("---------------------------------------");
-        System.out.println("Email:");
-        String email = sc.nextLine();
-        System.out.println("Senha:");
-        String senha = sc.nextLine();
-        System.out.println("=======================================");
-
-        return email + senha;
-    }
-
-    public static void menuEstudante(Oportunidade[] oportunidades, Estudante user){
+    public static void menuEstudante(ArrayList<Oportunidade> oportunidades, Estudante user){
         Scanner sc = new Scanner(System.in);
         int opcao = 0;
         int escolhaOp = 0;
@@ -34,19 +20,16 @@ public class Menu{
             switch (opcao) {
                 case 1:
                     System.out.println("Oportunidades abertas...");
-                    int cont = 1;
-                    for (Oportunidade o : oportunidades) {
-                        System.out.print("\n"+ cont +". ");
-                        System.out.println(o.resumo());
-                        cont++;
+                    for (int i = 0; i < oportunidades.size(); i++) {
+                        System.out.println("\n" + (i+1) + ". " + oportunidades.get(i).resumo());
                     }
                     break;
                 case 2:
-                    System.out.print("Escolha o numero da oportunidade");
+                    System.out.print("Escolha o numero da oportunidade: ");
                     escolhaOp = sc.nextInt();
                     try {
-                        oportunidades[escolhaOp-1].inscrever(user);
-                        System.out.println("Inscrição concluída!\nInscrito em: "+ oportunidades[escolhaOp-1].getTitulo());
+                        oportunidades.get(escolhaOp-1).inscrever(user);
+                        System.out.println("Inscrição concluída!\nInscrito em: "+ oportunidades.get(escolhaOp-1).getTitulo());
                     } catch (Exception e) {
                     }
                     break;
@@ -56,35 +39,30 @@ public class Menu{
         } while (opcao != 0);
     }
 
-    public static void menuProfessor(Oportunidade[] oportunidades, Professor user){
+    public static void menuProfessor(ArrayList<Oportunidade> oportunidades, Professor user){
         Scanner sc = new Scanner(System.in);
         int opcao = 0;
-
-        System.out.println("\n=======================================");
-        System.out.println("BEM VINDO(A), " + user.getNome());
-        System.out.println("---------- escolha o que deseja ---------");
-        System.out.println("1 - VER INSCRIÇÕES");
-        System.out.println("=======================================");
-
-        opcao = sc.nextInt();
-
         do { 
+
+            System.out.println("\n=======================================");
+            System.out.println("BEM VINDO(A), " + user.getNome());
+            System.out.println("---------- escolha o que deseja ---------");
+            System.out.println("1 - VER INSCRIÇÕES");
+            System.out.println("=======================================");
+
+            opcao = sc.nextInt();
+
             switch (opcao) {
                 case 1:
-                    int cont = 1;
-                    for (Oportunidade o : oportunidades) {
-                        if (o.getResponsavel().equals(user)){
-                            System.out.print("\n"+ cont +". ");
-                            System.out.println(o.resumo());
-                            cont++;
-                            //ta infinito
-                        } 
+                    for (int i = 0; i < oportunidades.size(); i++) {
+                        if (oportunidades.get(i).getResponsavel() == user){
+                            System.out.println("\n" + (i+1) + ". " + oportunidades.get(i).resumo());
+                        }
                     }
                     break;
                 default:
                     throw new AssertionError();
             }
         } while (opcao != 0);
-        //int opcao = sc.nextInt();
     }
 }

@@ -1,4 +1,5 @@
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -23,11 +24,13 @@ public class Main2{
 
 
         //3. Oportunidades
-        Oportunidade[] oportunidades = {
-            new Monitoria("Monitoria de POO", pedro, "POO"),
-            new Pesquisa("Pesquisa em IA", 2, junior, 700)
-        };
+        ArrayList<Oportunidade> oportunidades = new ArrayList<>();
+
+        oportunidades.add(new Monitoria("Monitoria de POO", pedro, "POO"));
+        oportunidades.add(new Pesquisa("Pesquisa em IA", 2, junior, 700));
     
+
+        //4. LOGIN
         Scanner sc = new Scanner(System.in);
 
         System.out.println("\n=======================================");
