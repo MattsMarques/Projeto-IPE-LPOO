@@ -40,26 +40,25 @@ public class Main2{
         String email = sc.nextLine();
         System.out.println("Senha:");
         String senha = sc.nextLine();
-        System.out.println("=======================================");        
-        System.out.println("---------- Digite 0 para sair ---------");
-        System.out.println("=======================================");        
-
+        System.out.println("=======================================");               
 
         if(usuarios.containsKey(email)){
 
             Usuario u = usuarios.get(email);
 
             if(u.autenticar(email, senha)){
-                //convertendo pra estudante logo na verificação
-                if(u instanceof Estudante estudante) {
-                    Menu.menuEstudante(oportunidades, estudante);
-                }
-
-                else if(u instanceof Professor professor){
-                    Menu.menuProfessor(oportunidades, professor);
+                //convertendo pra estudante logo na verificação usando switch
+                switch (u) {
+                    case Estudante estudante:
+                        Menu.menuEstudante(oportunidades, estudante);
+                        break;
+                    case Professor professor:
+                        Menu.menuProfessor(oportunidades, professor);
+                        break;
+                    default:
+                        throw new AssertionError();
                 }
             }
         } else{System.err.println("Email ou senha incorretos!");}
-
     }
 }

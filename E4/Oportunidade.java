@@ -42,9 +42,26 @@ public abstract class Oportunidade implements Resumivel{
         this.aberta = false;
     }
 
-    public Inscricao inscrever(Estudante estudante){
+    public boolean estudanteJaInscrito(Estudante user){
+        for (Inscricao i : inscricoes) {
+            boolean mesmoEstudante = i.getEstudante().getEmail().equalsIgnoreCase(user.getEmail());
+            boolean mesmaOportunidade = i.getOportunidade().getTitulo().equalsIgnoreCase(this.getTitulo());
+
+            if (mesmoEstudante && mesmaOportunidade){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Inscricao inscrever(Estudante estudante) throws InscricaoDuplicadaException{
+        if (estudanteJaInscrito(estudante)){
+            throw new InscricaoDuplicadaException("Estudante já inscrito");
+        }
+
         if (this.aberta){
             Inscricao i = new Inscricao(estudante, this);
+
             inscricoes.add(i);
             return i;
         }

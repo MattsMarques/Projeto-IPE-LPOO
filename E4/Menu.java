@@ -40,14 +40,18 @@ public class Menu{
                         System.out.println("Digite apenas um número inteiro.");
                         break;
                     }
-
-                    Inscricao i = oportunidades.get(escolhaOp-1).inscrever(user);
+                    
                     try {
+                        Inscricao i = oportunidades.get(escolhaOp-1).inscrever(user);
+
                         i.classificar();
                         System.out.println("Inscrição concluída!\nInscrito em: "+ oportunidades.get(escolhaOp-1).getTitulo());
+                    } catch (InscricaoDuplicadaException e) {
+                        System.out.print("Erro: " + e.getMessage());
                     } catch (VagasEsgotadasException e) {
                         System.out.println("Erro: " + e.getMessage());
                     }
+                    
                     break;
                 case 0:
                     System.out.println("Saindo...");
