@@ -51,7 +51,7 @@ public class Menu{
                     } catch (VagasEsgotadasException e) {
                         System.out.println("Erro: " + e.getMessage());
                     }
-                    
+
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -84,19 +84,15 @@ public class Menu{
             }
 
             switch (opcao) {
-                case 1:
+                case 1 -> {
                     for (int i = 0; i < oportunidades.size(); i++) {
                         if (oportunidades.get(i).getResponsavel() == user){
                             System.out.println("\n" + (i+1) + ". " + oportunidades.get(i).resumo());
                         }
                     }
-                    break;
-                case 0:
-                    System.out.println("Saindo...");
-                    break;
-                default:
-                    System.out.println("Opção inexistente. Tente novamente.");
-                    break;
+                }
+                case 0 -> System.out.println("Saindo...");
+                default -> System.out.println("Opção inexistente. Tente novamente.");
             }
         } while (opcao != 0);
     }

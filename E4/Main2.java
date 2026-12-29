@@ -47,16 +47,11 @@ public class Main2{
             Usuario u = usuarios.get(email);
 
             if(u.autenticar(email, senha)){
-                //convertendo pra estudante logo na verificação usando switch
+                //convertendo pra estudante logo na verificação usando rule switch
                 switch (u) {
-                    case Estudante estudante:
-                        Menu.menuEstudante(oportunidades, estudante);
-                        break;
-                    case Professor professor:
-                        Menu.menuProfessor(oportunidades, professor);
-                        break;
-                    default:
-                        throw new AssertionError();
+                    case Estudante estudante -> Menu.menuEstudante(oportunidades, estudante);
+                    case Professor professor -> Menu.menuProfessor(oportunidades, professor);
+                    default -> throw new AssertionError();
                 }
             }
         } else{System.err.println("Email ou senha incorretos!");}
